@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Nexora Professional</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside class="rail" aria-label="Navigation">
+    <button id="brand" class="brand" title="Startseite" aria-label="Nexora Startseite"><img src="icon.png" alt=""></button>
+    <div class="rail-buttons" id="railButtons"></div>
+    <div class="rail-bottom" id="railBottom"></div>
+  </aside>
+  <div class="main">
+    <header class="chrome">
+      <div class="tabs-row">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Tabs"></div>
+        <button class="icon-button new-tab" id="newTab" aria-label="Neuer Tab" title="Neuer Tab"></button>
+        <div class="tabs-spacer"></div>
+        <button class="icon-button compact" id="tabSearch" title="Tabs durchsuchen" aria-label="Tabs durchsuchen"></button>
+        <button class="icon-button compact" id="newPrivate" title="Privater Tab" aria-label="Privater Tab"></button>
+      </div>
+      <div class="toolbar">
+        <div class="nav-tools">
+          <button class="icon-button" id="back" aria-label="Zurück" title="Zurück"></button>
+          <button class="icon-button" id="forward" aria-label="Vorwärts" title="Vorwärts"></button>
+          <button class="icon-button" id="reload" aria-label="Neu laden" title="Neu laden"></button>
+          <button class="icon-button home-btn" id="home" aria-label="Startseite" title="Startseite"></button>
+        </div>
+        <form id="addressForm" class="address">
+          <span class="identity-icon" id="securityIcon"></span>
+          <input id="address" type="text" spellcheck="false" autocomplete="off" aria-label="Adresse oder Suche" placeholder="Webadresse eingeben oder suchen">
+          <button type="button" class="icon-button favorite-btn" id="bookmark" aria-label="Lesezeichen" title="Lesezeichen speichern"></button>
+        </form>
+        <button class="shield-btn" id="shieldBtn"></button>
+        <button class="icon-button" id="menuBtn" aria-label="Menü" title="Menü"></button>
+      </div>
+      <div class="bookmarks-bar" id="bookmarksBar"></div>
+      <form id="findBar" class="findbar" hidden>
+        <input id="findInput" aria-label="In Seite suchen" placeholder="In Seite suchen …" autocomplete="off"><span id="findCount" class="muted"></span>
+        <button type="button" class="icon-button" id="findPrev" aria-label="Vorheriger Treffer"></button><button type="submit" class="icon-button" id="findNext" aria-label="Nächster Treffer"></button><button type="button" class="icon-button" id="findClose" aria-label="Schliessen"></button>
+      </form>
+    </header>
+    <main id="viewport" class="viewport" aria-label="Inhalt"></main>
+    <footer class="status">
+      <span id="statusLeft"></span><span id="statusCenter"></span>
+      <div class="status-zoom"><button id="zoomOut" class="plain" title="Verkleinern">−</button><button id="zoomCurrent" class="plain" title="Zoom zurücksetzen">100%</button><button id="zoomIn" class="plain" title="Vergrössern">+</button></div>
+    </footer>
+  </div>
+</div>
+<dialog id="popup" class="popup"><div id="popupContent"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
