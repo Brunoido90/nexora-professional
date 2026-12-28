@@ -7,7 +7,13 @@ const M = require('./core/model');
 
 app.enableSandbox();
 app.setName('Nexora Professional');
-app.setPath('userData', path.join(app.getPath('appData'), 'Nexora Professional'));
+const smokeDirectory = process.argv.includes('--nexora-ci-smoke') && process.env.CI === 'true'
+  && process.env.NEXORA_CI_SMOKE_DIRECTORY && path.isAbsolute(process.env.NEXORA_CI_SMOKE_DIRECTORY)
+  ? process.env.NEXORA_CI_SMOKE_DIRECTORY : null;
+const profileDirectory = smokeDirectory ? path.join(smokeDirectory, 'isolated-profile')
+  : path.join(app.getPath('appData'), 'Nexora Professional');
+if (smokeDirectory) fs.mkdirSync(profileDirectory, { recursive: true });
+app.setPath('userData', profileDirectory);
 const lock = app.requestSingleInstanceLock();
 if (!lock) app.quit();
 
@@ -394,6 +400,20 @@ ipcMain.handle('nexora:command',async(event,cmd,payload)=>{
 });
 if(lock){
   app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus();}});
-  app.whenReady().then(createWindow).catch(e=>{dialog.showErrorBox('Nexora Professional',String(e.stack||e));app.quit();});
+  app.whenReady().then(async()=>{
+    await createWindow();
+    if(smokeDirectory){
+      const { runSmoke } = require('./core/ci-smoke');
+      await runSmoke({win, active, store, snapshot, output:smokeDirectory});
+      app.exit(0);
+    }
+  }).catch(e=>{
+    if(smokeDirectory){
+      fs.writeFileSync(path.join(smokeDirectory,'smoke-result.json'),JSON.stringify({ok:false,error:String(e.stack||e)},null,2));
+      app.exit(1);
+    }else{
+      dialog.showErrorBox('Nexora Professional',String(e.stack||e));app.quit();
+    }
+  });
   app.on('window-all-closed',()=>app.quit());
 }
