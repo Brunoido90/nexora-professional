@@ -1,0 +1,17 @@
+de|Deutsch|Neuer Tab|Privat|Öffnen|Lesezeichen|Verlauf|Downloads|Schließen|Adresse oder Suchbegriff|Entfernen
+en|English|New tab|Private|Go|Bookmarks|History|Downloads|Close|Address or search|Remove
+fr|Français|Nouvel onglet|Privé|Aller|Favoris|Historique|Téléchargements|Fermer|Adresse ou recherche|Retirer
+it|Italiano|Nuova scheda|Privato|Vai|Preferiti|Cronologia|Download|Chiudi|Indirizzo o ricerca|Rimuovi
+pt|Português|Nova aba|Privado|Ir|Favoritos|Histórico|Downloads|Fechar|Endereço ou pesquisa|Remover
+es|Español|Nueva pestaña|Privado|Ir|Marcadores|Historial|Descargas|Cerrar|Dirección o búsqueda|Quitar
+rm|Rumantsch|Nov tab|Privat|Avrir|Segnapaginas|Cronologia|Telechargiadas|Serrar|Adressa u tschertga|Allontanar
+hi|हिन्दी|नया टैब|निजी|खोलें|बुकमार्क|इतिहास|डाउनलोड|बंद करें|पता या खोज|हटाएँ
+ta|தமிழ்|புதிய தாவல்|தனிப்பட்ட|திற|புக்மார்க்குகள்|வரலாறு|பதிவிறக்கங்கள்|மூடு|முகவரி அல்லது தேடல்|நீக்கு
+si|සිංහල|නව ටැබය|පුද්ගලික|විවෘත කරන්න|පිටු සලකුණු|ඉතිහාසය|බාගැනීම්|වසන්න|ලිපිනය හෝ සෙවුම|ඉවත් කරන්න
+bn|বাংলা|নতুন ট্যাব|ব্যক্তিগত|খুলুন|বুকমার্ক|ইতিহাস|ডাউনলোড|বন্ধ করুন|ঠিকানা বা অনুসন্ধান|সরান
+te|తెలుగు|కొత్త ట్యాబ్|ప్రైవేట్|తెరువు|బుక్‌మార్క్‌లు|చరిత్ర|డౌన్‌లోడ్‌లు|మూసివేయి|చిరునామా లేదా శోధన|తీసివేయి
+ml|മലയാളം|പുതിയ ടാബ്|സ്വകാര്യം|തുറക്കുക|ബുക്ക്‌മാർക്കുകൾ|ചരിത്രം|ഡൗൺലോഡുകൾ|അടയ്ക്കുക|വിലാസം അല്ലെങ്കിൽ തിരയൽ|നീക്കുക
+kn|ಕನ್ನಡ|ಹೊಸ ಟ್ಯಾಬ್|ಖಾಸಗಿ|ತೆರೆಯಿರಿ|ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು|ಇತಿಹಾಸ|ಡೌನ್‌ಲೋಡ್‌ಗಳು|ಮುಚ್ಚಿ|ವಿಳಾಸ ಅಥವಾ ಹುಡುಕಾಟ|ತೆಗೆದುಹಾಕಿ
+mr|मराठी|नवीन टॅब|खाजगी|उघडा|बुकमार्क|इतिहास|डाउनलोड|बंद करा|पत्ता किंवा शोध|काढा
+gu|ગુજરાતી|નવી ટૅબ|ખાનગી|ખોલો|બુકમાર્ક|ઇતિહાસ|ડાઉનલોડ|બંધ કરો|સરનામું અથવા શોધ|દૂર કરો
+pa|ਪੰਜਾਬੀ|ਨਵੀਂ ਟੈਬ|ਨਿੱਜੀ|ਖੋਲ੍ਹੋ|ਬੁੱਕਮਾਰਕ|ਇਤਿਹਾਸ|ਡਾਊਨਲੋਡ|ਬੰਦ ਕਰੋ|ਪਤਾ ਜਾਂ ਖੋਜ|ਹਟਾਓ

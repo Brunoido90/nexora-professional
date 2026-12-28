@@ -1,0 +1,15 @@
+[package]
+name="nexora"
+version="3.0.0-alpha.1"
+edition="2021"
+[[bin]]
+name="nexora"
+path="main.rs"
+[dependencies]
+url="2"
+[target.'cfg(windows)'.dependencies]
+wry={version="=0.53.5",default-features=false,features=["os-webview"]}
+raw-window-handle="0.6"
+windows-sys={version="0.59",features=["Win32_UI_WindowsAndMessaging","Win32_System_LibraryLoader","Win32_Graphics_Gdi","Win32_Globalization","Win32_UI_Input_KeyboardAndMouse","Win32_System_Com","Win32_UI_HiDpi"]}
+webview2-com="0.38"
+windows-core="0.61"
