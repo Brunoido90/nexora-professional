@@ -1,0 +1,35 @@
+name: Nexora Rust Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['rust3/**', '.github/workflows/rust-windows.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: rust3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Package and install
+        run: |
+          Copy-Item target/release/nexora.exe .
+          if (!(Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) { choco install nsis -y }
+          & 'C:\Program Files (x86)\NSIS\makensis.exe' setup.nsi
+          if ($LASTEXITCODE) { throw 'NSIS failed' }
+          $setup = Start-Process .\Nexora-Rust-3-Alpha1-Setup-x64.exe -ArgumentList '/S' -PassThru -Wait
+          if ($setup.ExitCode) { throw 'Setup failed' }
+          $app = Start-Process "$env:LOCALAPPDATA\Programs\NexoraRust3\nexora.exe" -ArgumentList '--smoke-test' -PassThru
+          if (!$app.WaitForExit(90000) -or $app.ExitCode -ne 0) { throw 'Browser smoke test failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nexora-Rust-3-Windows
+          path: rust3/*Setup*.exe
