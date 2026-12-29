@@ -303,9 +303,13 @@ pub unsafe fn run() {
     let (tx, rx) = std::sync::mpsc::channel::<String>();
     let host = Host(h);
     let mut chrome = WebContext::new(Some(dir.join("Chrome")));
+    let initial = std::cell::Cell::new(true);
     let ui = WebViewBuilder::new_with_web_context(&mut chrome)
         .with_html(include_str!("ui.html"))
-        .with_navigation_handler(|s| s == "about:blank")
+        .with_navigation_handler(move |s| {
+            s == "about:blank"
+                || ((s.starts_with("data:") || s.is_empty()) && initial.replace(false))
+        })
         .with_new_window_req_handler(|_, _| NewWindowResponse::Deny)
         .with_ipc_handler(move |req| {
             let _ = tx.send(req.body().clone());
@@ -331,6 +335,7 @@ pub unsafe fn run() {
         std::process::exit(1)
     }
     let smoke = std::env::args().any(|s| s == "--smoke-test");
+    let mut acknowledged = false;
     let started = std::time::Instant::now();
     SetTimer(h, 1, 50, None);
     let mut msg: MSG = zeroed();
@@ -341,9 +346,12 @@ pub unsafe fn run() {
         }
         if msg.hwnd == h && msg.message == WM_TIMER && !a.tabs.is_empty() {
             if smoke && started.elapsed().as_secs() > 30 {
-                std::process::exit(2)
+                std::process::exit(if acknowledged { 3 } else { 2 })
             }
             while let Ok(msg) = rx.try_recv() {
+                if msg == "ready" {
+                    acknowledged = true;
+                }
                 if smoke && msg == "painted" {
                     a.add(true);
                     assert_eq!(a.tabs.len(), 2);
