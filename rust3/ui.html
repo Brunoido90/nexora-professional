@@ -1,14 +1,14 @@
-<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://translate.googleapis.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10182f;color:white;font:14px "Segoe UI",sans-serif;overflow:hidden}button,select,input{font:inherit;color:inherit;border:0;background:none}button,select{cursor:pointer;border-radius:10px;padding:9px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}button:hover,select:hover{background:#ffffff20}button:disabled{opacity:.35;cursor:default}svg{width:19px;height:19px;flex:none}header,nav,form,#tabs,.row{display:flex;align-items:center;gap:6px}header{height:44px;background:#11172a;padding:5px 14px 2px}nav{background:#222d46;height:52px;padding:6px 12px}#tabs{overflow:auto;scrollbar-width:none}#tabs button{max-width:210px;min-width:86px;flex:0 0 auto}#tabs span,.item span{overflow:hidden;text-overflow:ellipsis}#tabs .active{background:#334362}#tabs i{font:18px Arial;padding:0 5px;border-radius:5px}i:hover{background:#ffffff30}.logo{font-weight:650;letter-spacing:-.05em;font-size:19px;margin-right:15px;display:flex;align-items:center;gap:9px}.mark{display:inline-block;width:1em;height:1em;transform:skew(-10deg);background:linear-gradient(145deg,#76ffe7,#74afff 62%,#b69aff);clip-path:polygon(0 100%,0 0,25% 0,74% 60%,74% 0,100% 0,100% 100%,75% 100%,26% 40%,26% 100%)}
 select{margin-left:auto;max-width:145px}option{background:#222d46}form{flex:1;min-width:0;background:#111a30;border-radius:12px;padding-left:14px}input{flex:1;outline:0;min-width:0;height:36px}form:focus-within{box-shadow:0 0 0 2px #75e5d8}input::placeholder{color:#aebcd3}main{height:calc(100vh - 96px);position:relative;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 78% 80%,#ffae96,transparent 42%),linear-gradient(#10254b,#635c9e 46%,#ffa48d 82%)}main.private{background:linear-gradient(#160e32,#643792,#b68bac)}#art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}section{width:min(680px,88vw);text-align:center;margin-bottom:8vh}h1{font-size:clamp(38px,6vw,70px);display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:-.055em;margin:0 0 28px;font-weight:600;text-shadow:0 4px 30px #18204544}#search{background:#fffffff5;color:#172440;padding:8px 9px 8px 22px;border-radius:22px;box-shadow:0 16px 55px #11132d44;gap:14px}#search input{font-size:17px}#search input::placeholder{color:#64718b}#search button{background:#192c50;border-radius:15px;color:#fff;width:48px;height:46px}.row{justify-content:center;gap:16px;margin-top:26px;flex-wrap:wrap}.row button{flex-direction:column;font-weight:500;text-shadow:0 1px 5px #18203b}.row b{display:grid;place-items:center;background:#182649b8;border:1px solid #ffffff40;border-radius:17px;font-size:22px;width:52px;height:52px;box-shadow:0 6px 20px #17204424}.row button:hover b{transform:translateY(-3px)}aside{position:absolute;inset:96px 0 0;background:#111a2e;padding:30px max(6%,(100vw - 840px)/2);overflow:auto}.item{display:flex;border-bottom:1px solid #ffffff18;padding:6px}.item button:first-child{flex:1;min-width:0;justify-content:start}.push{margin-left:auto}.gold{color:#ffd583}#date{text-align:center;margin:0 0 12px;font-weight:500} [hidden]{display:none!important}@media(max-width:740px){.logo{font-size:0}.logo .mark{font-size:20px}nav{gap:0;padding:4px}nav button{padding:6px}#private{font-size:0}select{max-width:90px}}
 nav button span{font-size:14px}#lens,#listen{background:#364e6a;color:white}#info span{display:none}@media(max-width:1120px){nav button span{display:none}}#reader{position:absolute;inset:96px 0 0;overflow:auto;background:#fff9ec;color:#131d32}#tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:#172540;color:white;padding:12px 4%;font-size:18px}#tools button{background:#364e6a}#tools button:hover{background:#476999}#tools #play{background:#97efde;color:#102140}#pageText{font:30px/1.65 "Segoe UI",sans-serif;max-width:960px;margin:auto;padding:0 5% 80px;overflow-wrap:anywhere}#pageText p{scroll-margin:135px 0 30px}#pageText p:hover{background:#ffea9a}#message{font-size:15px}#list{line-height:2}
-#lens[aria-pressed=true]{background:#94f3dc;color:#102437}#zoomBox{white-space:nowrap}#zoomBox button{font-size:23px;width:44px;height:44px;padding:0}#zoomBox[hidden]{display:none}button:focus-visible{outline:3px solid #ffdb70;outline-offset:-3px}#ratio{font-size:18px;font-weight:700}</style>
+#lens[aria-pressed=true]{background:#94f3dc;color:#102437}#zoomBox{white-space:nowrap}#zoomBox button{font-size:23px;width:44px;height:44px;padding:0}#zoomBox[hidden]{display:none}button:focus-visible{outline:3px solid #ffdb70;outline-offset:-3px}#ratio{font-size:18px;font-weight:700}#choice[hidden],#policy[hidden]{display:none}#choice{padding:18px;background:#e2f2ff;font-size:19px}#choice button{margin:6px;background:#173963;color:white;min-height:44px}#tools{flex-wrap:wrap;height:auto}</style>
 <header><div class="logo"><span class="mark"></span>Nexora</div><div id="tabs"></div><button id="new"></button><select id="lang" aria-label="Language"></select><button id="private"></button></header>
 <nav><button id="back"></button><button id="forward"></button><button id="reload"></button><form id="address"><input dir="ltr" autocomplete="off" spellcheck="false"><button type="button" id="star"></button></form><button id="marks"></button><button id="history"></button><button id="download"></button><button id="lens"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M6 10H14M10 6V14"/></svg><span></span></button><div hidden id="zoomBox"><button id="less">−</button><output aria-live="polite" id="ratio"></output><button id="more">+</button></div><button id="listen"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 9H7L12 4V20L7 15H3Z M16 8Q20 12 16 16 M19 4Q26 12 19 20"/></svg><span></span></button><button id="info">ⓘ<span></span></button></nav>
 <main><svg id="art" viewBox="0 0 1400 800" preserveAspectRatio="none"></svg><section><div id="date"></div><h1><span class="mark"></span><span id="brand">Nexora</span></h1><form id="search"><input autocomplete="off"><button></button></form><div class="row"></div></section></main>
 <aside hidden><div style="display:flex"><h2></h2><button id="dismiss" class="push">✕</button></div><div id="list"></div></aside>
-<div id="reader" hidden><div id="tools"><button id="smaller">A−</button><span id="level">30 px</span><button id="larger">A+</button><button id="play"></button><select id="rate" style="margin:0" aria-label="Tempo"><option value=".7">0.7×</option><option selected value="1">1×</option><option value="1.3">1.3×</option></select><span id="message" role="status"></span><button id="leave" class="push">✕</button></div><div id="pageText"></div></div><script>
+<div id="reader" hidden><div id="tools"><button id="smaller">A−</button><span id="level">30 px</span><button id="larger">A+</button><button id="play"></button><select id="rate" style="margin:0" aria-label="Tempo"><option value=".7">0.7×</option><option selected value="1">1×</option><option value="1.3">1.3×</option></select><span id="message" role="status"></span><button id="policy" hidden>Google ⇄</button><button id="leave" class="push">✕</button></div><div id="choice" hidden><span id="ask"></span> <button id="yes"></button><button id="no"></button></div><div id="pageText"></div></div><script>
 const $=s=>document.querySelector(s),send=s=>(window.ipc||window.chrome.webview).postMessage(s)
 const paths={new:'M12 4V20M4 12H20',back:'M20 12H4M11 5L4 12L11 19',forward:'M4 12H20M13 5L20 12L13 19',reload:'M20 10A8 8 0 1 0 19 16M20 4V10H14',star:'M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z',marks:'M6 3H18V21L12 17L6 21Z',history:'M3 11A9 9 0 1 1 5 18M3 5V11H9M12 7V12L16 14',download:'M12 3V16M6 10L12 16L18 10M4 17V21H20V17',private:'M12 2L21 6V11Q20 19 12 22Q4 19 3 11V6ZM9 12L11 14L16 9',search:'M16 16L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
@@ -62,14 +62,80 @@ const words=[
 let sequence=0,run=0,playing=false,size=30,current,ss=window.speechSynthesis
 const terms=()=>words[state.lang]
 function stopReading(){run++;ss?.cancel();playing=false;current=null;$('#play').textContent='▶ '+terms()[1];$('#message').textContent=''}
-function clearReader(){sequence++;stopReading();$('#reader').hidden=true;$('#pageText').replaceChildren()}
+function clearReader(){cancelTranslation();sourceText="";translated=false;$("#choice").hidden=true;$("#policy").hidden=true;sequence++;stopReading();$('#reader').hidden=true;$('#pageText').replaceChildren()}
+const prompts=[
+'Text zum Übersetzen an Google senden?|Übersetzen und vorlesen|Nur Original|Übersetzung fehlgeschlagen. Erneut versuchen.',
+'Send text to Google for translation?|Translate and read|Original only|Translation failed. Try again.',
+'Envoyer le texte à Google pour traduction ?|Traduire et lire|Original uniquement|Échec de traduction. Réessayez.',
+'Inviare il testo a Google per tradurlo?|Traduci e leggi|Solo originale|Traduzione non riuscita. Riprova.',
+'Enviar texto ao Google para tradução?|Traduzir e ler|Só original|Falha na tradução. Tente novamente.',
+'¿Enviar el texto a Google para traducirlo?|Traducir y leer|Solo original|Error de traducción. Reintentar.',
+'Trametter il text a Google per translatar?|Translatar e leger|Mo original|Translaziun betg reussida.',
+'अनुवाद के लिए पाठ Google को भेजें?|अनुवाद करके पढ़ें|केवल मूल|अनुवाद विफल। फिर प्रयास करें।',
+'மொழிபெயர்க்க உரையை Google க்கு அனுப்பவா?|மொழிபெயர்த்து வாசி|அசல் மட்டும்|மொழிபெயர்ப்பு தோல்வி. மீண்டும் முயலவும்.',
+'පරිවර්තනයට පෙළ Google වෙත යවන්නද?|පරිවර්තනය කර කියවන්න|මුල් පෙළ පමණි|පරිවර්තනය අසාර්ථකයි.',
+'অনুবাদের জন্য Google-এ লেখা পাঠাবেন?|অনুবাদ করে পড়ুন|শুধু মূল|অনুবাদ ব্যর্থ হয়েছে।',
+'అనువాదం కోసం Googleకు పంపాలా?|అనువదించి చదవండి|అసలు మాత్రమే|అనువాదం విఫలమైంది.',
+'വിവർത്തനത്തിന് Google ലേക്ക് അയയ്ക്കണോ?|വിവർത്തനം ചെയ്ത് വായിക്കുക|മൂലം മാത്രം|വിവർത്തനം പരാജയപ്പെട്ടു.',
+'ಅನುವಾದಕ್ಕಾಗಿ Google ಗೆ ಕಳುಹಿಸಬೇಕೇ?|ಅನುವಾದಿಸಿ ಓದಿ|ಮೂಲ ಮಾತ್ರ|ಅನುವಾದ ವಿಫಲವಾಗಿದೆ.',
+'भाषांतरासाठी Google कडे मजकूर पाठवायचा?|भाषांतर करून वाचा|फक्त मूळ|भाषांतर अयशस्वी.',
+'અનુવાદ માટે Google ને લખાણ મોકલવું છે?|અનુવાદ કરીને વાંચો|ફક્ત મૂળ|અનુવાદ નિષ્ફળ.',
+'ਅਨੁਵਾਦ ਲਈ ਲਿਖਤ Google ਨੂੰ ਭੇਜਣੀ ਹੈ?|ਅਨੁਵਾਦ ਕਰਕੇ ਪੜ੍ਹੋ|ਸਿਰਫ਼ ਮੂਲ|ਅਨੁਵਾਦ ਅਸਫਲ।'
+].map(x=>x.split('|'))
+let online=false,sourceText='',pending=null,translated=false
+function showText(text){
+ const box=$('#pageText');box.replaceChildren()
+ for(const line of text.split(/\n+/)){if(!line.trim())continue;let p=document.createElement('p');p.dir='auto';p.textContent=line;box.append(p)}
+}
+function cancelTranslation(){pending?.abort();pending=null}
+function consent(){
+ const [ask,yes,no]=prompts[state.lang]
+ $('#choice').hidden=false;$('#ask').textContent=ask+' → '+state.labels[1]+(state.tabs[state.index][1]?' (1×)':' · '+['Für alle Vorlesevorgänge bis zum Schließen von Nexora. Über Google ⇄ ändern.','For all readings until Nexora closes. Change via Google ⇄.','Pour toutes les lectures de cette session.','Per tutte le letture della sessione.','Para todas as leituras desta sessão.','Para todas las lecturas de esta sesión.','Per tut las lecturas da questa sessiun.','इस सत्र में हर बार पढ़ने के लिए।','இந்த அமர்வின் அனைத்து வாசிப்புகளுக்கும்.','මෙම සැසියේ සියලු කියවීම් සඳහා.','এই সেশনের সব পাঠের জন্য।','ఈ సెషన్‌లో అన్ని పఠనాలకు.','ഈ സെഷനിലെ എല്ലാ വായനകൾക്കും.','ಈ ಅವಧಿಯ ಎಲ್ಲಾ ಓದುವಿಕೆಗಳಿಗೆ.','या सत्रातील सर्व वाचनांसाठी.','આ સત્રના બધા વાંચન માટે.','ਇਸ ਸੈਸ਼ਨ ਦੇ ਸਾਰੇ ਪਾਠਾਂ ਲਈ।'][state.lang])
+ $('#yes').textContent=yes;$('#no').textContent=no
+ $('#play').disabled=true
+}
+$('#no').onclick=()=>{online=false;$('#choice').hidden=true;$('#play').disabled=false;showText(sourceText);translated=false;speak()}
+$('#yes').onclick=()=>{if(!state.tabs[state.index][1])online=true;translateRead()}
+$('#policy').onclick=()=>{online=false;cancelTranslation();stopReading();showText(sourceText);translated=false;consent()}
+async function translateRead(){
+ cancelTranslation()
+ const task=pending=new AbortController(),lang=state.labels[0],id=sequence
+ $('#choice').hidden=true;$('#play').disabled=false;$('#play').textContent='■ '+terms()[5]
+ const chunks=sourceText.match(/[\s\S]{1,640}(?:\s+|$)|[\s\S]{1,640}/gu)?.filter(p=>p.trim())||[]
+ let result=[]
+ try{
+ for(const part of chunks){
+ if(task.signal.aborted||sequence!==id)return
+ $('#message').textContent='Google → '+state.labels[1]+' · '+(result.length+1)+' / '+chunks.length
+ const params=new URLSearchParams({client:'gtx',sl:'auto',tl:lang,dt:'t',q:part.trim()})
+ const timeout=setTimeout(()=>task.abort(),16000)
+ try{
+ const res=await fetch('https://translate.googleapis.com/translate_a/single?'+params,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:task.signal})
+ if(!res.ok)throw Error()
+ const data=await res.json()
+ const text=data[0].map(x=>typeof x?.[0]==='string'?x[0]:'').join('').trim()
+ if(!text)throw Error()
+ result.push(text)
+ }finally{clearTimeout(timeout)}
+ }
+ if(pending!==task||sequence!==id)return
+ pending=null;translated=true;showText(result.join('\n'));speak()
+ }catch{
+ if(pending!==task||sequence!==id)return
+ pending=null;online=false;consent();$('#message').textContent=prompts[state.lang][3]
+ }
+}
+
 function reader(auto){
  hide();panel='reader';send('panel:1');$('#reader').hidden=false;$('#pageText').textContent='';$('#play').disabled=true;$('#message').textContent='…';$('#reader').scrollTop=0
  const id=++sequence
  window.receiveText=(n,text)=>{if(n!==sequence||panel!=='reader')return
  $('#message').textContent=text.trim()?'':terms()[4];$('#play').disabled=!text.trim()
- for(let part of text.split(/\n+/).filter(x=>x.trim()).slice(0,3000)){let p=document.createElement('p');p.textContent=part;$('#pageText').append(p)}
- if(auto&&text.trim())speak()}
+ sourceText=text.trim();showText(sourceText)
+ if(auto&&sourceText){
+ $('#policy').hidden=false;$('#policy').title=prompts[state.lang][0]
+ if(online&&!state.tabs[state.index][1])translateRead();else consent()
+ }}
  send('read:'+id)
 }
 function speak(){
@@ -88,7 +154,7 @@ function speak(){
  next()}
  start(true)
 }
-$('#play').onclick=speak
+$('#play').onclick=()=>{if(pending){cancelTranslation();stopReading();consent()}else speak()}
 let zoomLevel=0,lastZoom=2
 function lensState(z){
  zoomLevel=Math.max(0,z)
@@ -112,13 +178,13 @@ $('#less').onclick=()=>send('smaller')
 $('#more').onclick=()=>send('larger')
 $('#lens').onclick=()=>send('lens:'+(zoomLevel?0:lastZoom))
 $('#listen').onclick=()=>reader(true)
-$('#info').onclick=()=>{hide();panel='info';send('panel:1');$('aside').hidden=false;$('h2').textContent=terms()[2];$('#list').textContent=['Nexora 3.0 · Alpha 5','Windows x64 · WebView2 '+(navigator.userAgent.match(/Edg\/[\d.]+/)?.[0]||''),screen.width+' × '+screen.height,state.labels[1],...((ss?.getVoices()||[]).filter(v=>v.localService&&v.lang.split(/[-_]/)[0]===state.labels[0]).map(v=>v.name))].join('   ·   ')}
+$('#info').onclick=()=>{hide();panel='info';send('panel:1');$('aside').hidden=false;$('h2').textContent=terms()[2];$('#list').textContent=['Nexora 3.0 · Alpha 6','Windows x64 · WebView2 '+(navigator.userAgent.match(/Edg\/[\d.]+/)?.[0]||''),screen.width+' × '+screen.height,state.labels[1],...((ss?.getVoices()||[]).filter(v=>v.localService&&v.lang.split(/[-_]/)[0]===state.labels[0]).map(v=>v.name))].join('   ·   ')}
 $('#leave').onclick=()=>$('#dismiss').click()
 document.addEventListener('keydown',e=>{if(panel&&e.key==='Escape')$('#dismiss').click()})
 for(let d of [-1,1])$(d<0?'#smaller':'#larger').onclick=()=>{size=Math.max(20,Math.min(76,size+4*d));$('#pageText').style.fontSize=size+'px';$('#level').textContent=size+' px'}
 function localize(){
  for(let [i,id] of ['lens','listen','info'].entries()){let b=$('#'+id);b.title=terms()[i];b.setAttribute('aria-label',b.title);b.querySelector('span').textContent=b.title}
- $('#leave').title=state.labels[8];$('#play').textContent='▶ '+terms()[1]
+ $('#leave').title=state.labels[8];if(!playing&&!pending)$('#play').textContent='▶ '+terms()[1]
 }
 
 send('ready')
