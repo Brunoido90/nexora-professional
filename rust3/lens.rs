@@ -7,7 +7,7 @@ pub(super) struct Lens {
     host: HWND,
     view: HWND,
     d: i32,
-    z: i32,
+    pub(super) z: i32,
 }
 impl Drop for Lens {
     fn drop(&mut self) {
@@ -24,7 +24,12 @@ impl Lens {
         if MagInitialize() == 0 {
             return None;
         }
-        let d = 264 * scale / 96;
+        let mut bounds: RECT = zeroed();
+        GetClientRect(owner, &mut bounds);
+        let d = (360 * scale / 96)
+            .min(bounds.right)
+            .min(bounds.bottom - scale)
+            .max(96);
         let instance = GetModuleHandleW(nil());
         let mut l = Self {
             host: CreateWindowExW(
@@ -83,6 +88,17 @@ impl Lens {
             return None;
         }
         Some(l)
+    }
+    pub(super) unsafe fn zoom(&mut self, z: i32) -> bool {
+        let f = z as f32;
+        let mut transform = MAGTRANSFORM {
+            v: [f, 0., 0., 0., f, 0., 0., 0., 1.],
+        };
+        if MagSetWindowTransform(self.view, &mut transform) == 0 {
+            return false;
+        }
+        self.z = z;
+        true
     }
     pub(super) unsafe fn tick(&self, h: HWND, scale: i32) -> bool {
         let mut p: POINT = zeroed();

@@ -128,12 +128,32 @@ impl App {
     }
     unsafe fn select(&mut self, n: usize) {
         self.i = n;
+        self.sync_lens();
         self.panel = false;
         self.refresh(true);
     }
     unsafe fn add(&mut self, private: bool) {
+        self.open_tab(private, true)
+    }
+    unsafe fn sync_lens(&self) {
+        if let Some(t) = self.tabs.get(self.i) {
+            let _ = t.view.evaluate_script(&format!(
+                "window.dispatchEvent(new CustomEvent('nexora-lens',{{detail:{}}}))",
+                self.lens.is_some()
+            ));
+        }
+    }
+    unsafe fn open_tab(&mut self, private: bool, home: bool) {
+        let tx = self.results.clone();
         let res = WebViewBuilder::new_with_web_context(&mut self.ctx)
             .with_incognito(private)
+            .with_initialization_script(include_str!("wheel.js"))
+            .with_ipc_handler(move |req| {
+                let m = req.body().as_str();
+                if matches!(m, "lens-ready" | "larger" | "smaller") {
+                    let _ = tx.send(m.into());
+                }
+            })
             .with_visible(false)
             .with_focused(false)
             .with_navigation_handler(|s| s == "about:blank" || allowed(&s))
@@ -169,7 +189,7 @@ impl App {
                         COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_STRICT,
                     );
                 }
-                if !private && !std::env::args().any(|s| s == "--smoke-test") {
+                if home && !private && !std::env::args().any(|s| s == "--smoke-test") {
                     let _ = view.load_url("https://vijaifoundationswiss.com/en/");
                 }
                 self.tabs.push(Tab {
@@ -198,11 +218,21 @@ impl App {
         let t = &self.tabs[self.i];
         let web = t.view.webview();
         match cmd {
+            "lens-ready" => self.sync_lens(),
+            "larger" | "smaller" => {
+                if let Some(l) = self.lens.as_mut() {
+                    let z = (l.z + if cmd == "larger" { 1 } else { -1 }).clamp(2, 8);
+                    if l.z != z && l.zoom(z) {
+                        let _ = self.ui.evaluate_script(&format!("lensState({z})"));
+                    }
+                }
+            }
             "lens" => {
                 self.lens = None;
-                if (2..=5).contains(&n) {
+                if (2..=8).contains(&n) {
                     self.lens = lens::Lens::new(self.host.0, self.scale, n as i32);
                 }
+                self.sync_lens();
                 let state = if self.lens.is_some() {
                     n as i32
                 } else if n == 0 {
@@ -263,12 +293,15 @@ impl App {
                 }
             }
             "close" => {
-                self.tabs.remove(self.i);
-                if self.tabs.is_empty() {
-                    PostQuitMessage(0);
-                } else {
-                    self.select(self.i.min(self.tabs.len() - 1));
+                let old = self.i;
+                if self.tabs.len() == 1 {
+                    self.open_tab(false, false);
+                    if self.tabs.len() == 1 {
+                        return;
+                    }
                 }
+                self.tabs.remove(old);
+                self.select(old.min(self.tabs.len() - 1));
             }
             "back" => {
                 let _ = web.GoBack();
@@ -402,6 +435,10 @@ pub unsafe fn run() {
                     assert_eq!(a.tabs.len(), 2);
                     a.command("close");
                     assert_eq!(a.tabs.len(), 1);
+                    a.command("close");
+                    assert_eq!(a.tabs.len(), 1);
+                    assert_eq!(a.i, 0);
+                    assert!(a.tabs[0].last.is_empty());
                     return;
                 }
                 if msg != "painted" {
