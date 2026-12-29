@@ -25,7 +25,8 @@ pub(super) unsafe fn install(view: &WebView) -> windows_core::Result<Rc<Blocker>
             }
             let mut uri = PWSTR::null();
             args.Request()?.Uri(&mut uri)?;
-            if advertising(&take_pwstr(uri)) {
+            let url = take_pwstr(uri);
+            if advertising(&url) {
                 let response = env.CreateWebResourceResponse(
                     None,
                     403,
@@ -39,7 +40,8 @@ pub(super) unsafe fn install(view: &WebView) -> windows_core::Result<Rc<Blocker>
         })),
         &mut token,
     )?;
-    for filter in [w!("https://*"), w!("http://*")] {
+    {
+        let filter = w!("*");
         if let Ok(v) = web.cast::<ICoreWebView2_22>() {
             v.AddWebResourceRequestedFilterWithRequestSourceKinds(
                 filter,

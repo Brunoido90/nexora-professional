@@ -450,7 +450,13 @@ pub unsafe fn run() {
         }
         if msg.hwnd == h && msg.message == WM_TIMER && !a.tabs.is_empty() {
             if smoke && started.elapsed().as_secs() > 30 {
-                std::process::exit(if acknowledged { 3 } else { 2 })
+                std::process::exit(if probing {
+                    4
+                } else if acknowledged {
+                    3
+                } else {
+                    2
+                })
             }
             if probing {
                 let _ = a.results.send("check-probe".into());
@@ -464,7 +470,7 @@ pub unsafe fn run() {
                     assert!(a.tabs[0].ads.is_some());
                     a.tabs[0]
                         .view
-                        .load_html("<img src='https://ads.example.invalid/probe'>")
+                        .load_url("https://ads.example.invalid/probe")
                         .unwrap();
                 }
                 if smoke && probing && a.tabs[0].ads.as_ref().unwrap().count.get() > 0 {
