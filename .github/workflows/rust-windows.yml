@@ -8,6 +8,12 @@ permissions:
   contents: read
 jobs:
   test:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SIGN: ${{ vars.NEXORA_SIGNING == 'enabled' }}
     runs-on: windows-latest
     timeout-minutes: 15
     defaults:
@@ -19,17 +25,58 @@ jobs:
           persist-credentials: false
       - run: cargo test --locked
       - run: cargo build --release --locked
-      - name: Package and install
+      - run: Copy-Item target/release/nexora.exe .
+      - name: Authenticate for Microsoft Artifact Signing
+        if: env.SIGN == 'true'
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Sign nexora.exe
+        if: env.SIGN == 'true'
+        uses: azure/artifact-signing-action@v2
+        with:
+          endpoint: ${{ vars.SIGN_ENDPOINT }}
+          signing-account-name: ${{ vars.SIGN_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGN_PROnexora.exe }}
+          files: ${{ github.workspace }}\rust3\nexora.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: Verify nexora.exe
+        if: env.SIGN == 'true'
         run: |
-          Copy-Item target/release/nexora.exe .
+          $sig = Get-AuthenticodeSignature -FilePath '.\nexora.exe'
+          if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate) { throw 'Signature verification failed' }
+      - name: Package
+        run: |
           if (!(Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) { choco install nsis -y }
           & 'C:\Program Files (x86)\NSIS\makensis.exe' setup.nsi
           if ($LASTEXITCODE) { throw 'NSIS failed' }
+      - name: Sign Nexora-Setup.exe
+        if: env.SIGN == 'true'
+        uses: azure/artifact-signing-action@v2
+        with:
+          endpoint: ${{ vars.SIGN_ENDPOINT }}
+          signing-account-name: ${{ vars.SIGN_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGN_PRONexora-Setup.exe }}
+          files: ${{ github.workspace }}\rust3\Nexora-Setup.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: Verify Nexora-Setup.exe
+        if: env.SIGN == 'true'
+        run: |
+          $sig = Get-AuthenticodeSignature -FilePath '.\Nexora-Setup.exe'
+          if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate) { throw 'Signature verification failed' }
+      - name: Install and launch
+        run: |
           $setup = Start-Process .\Nexora-Setup.exe -ArgumentList '/S' -PassThru -Wait
           if ($setup.ExitCode) { throw 'Setup failed' }
           $app = Start-Process "$env:LOCALAPPDATA\Programs\NexoraRust3\nexora.exe" -ArgumentList '--smoke-test' -PassThru
           if (!$app.WaitForExit(90000) -or $app.ExitCode -ne 0) { throw 'Browser smoke test failed' }
       - uses: actions/upload-artifact@v4
         with:
-          name: Nexora-Rust-3-Windows
+          name: Nexora-Rust-3-Windows-${{ env.SIGN == 'true' && 'signed' || 'unsigned' }}
           path: rust3/*Setup*.exe
