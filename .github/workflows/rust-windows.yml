@@ -25,7 +25,7 @@ jobs:
           if (!(Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) { choco install nsis -y }
           & 'C:\Program Files (x86)\NSIS\makensis.exe' setup.nsi
           if ($LASTEXITCODE) { throw 'NSIS failed' }
-          $setup = Start-Process .\Nexora-Rust-3-Alpha1-Setup-x64.exe -ArgumentList '/S' -PassThru -Wait
+          $setup = Start-Process .\Nexora-Setup.exe -ArgumentList '/S' -PassThru -Wait
           if ($setup.ExitCode) { throw 'Setup failed' }
           $app = Start-Process "$env:LOCALAPPDATA\Programs\NexoraRust3\nexora.exe" -ArgumentList '--smoke-test' -PassThru
           if (!$app.WaitForExit(90000) -or $app.ExitCode -ne 0) { throw 'Browser smoke test failed' }
