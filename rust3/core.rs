@@ -87,3 +87,110 @@ mod tests {
         }
     }
 }
+
+pub fn advertising(uri: &str) -> bool {
+    let Ok(url) = Url::parse(uri) else {
+        return false;
+    };
+    if !matches!(url.scheme(), "https" | "http") {
+        return false;
+    }
+    let Some(host) = url.domain() else {
+        return false;
+    };
+    let mut name = host.trim_end_matches('.');
+    loop {
+        if matches!(
+            name,
+            "doubleclick.net"
+                | "googlesyndication.com"
+                | "googleadservices.com"
+                | "googletagservices.com"
+                | "securepubads.g.doubleclick.net"
+                | "ads.google.com"
+                | "adservice.google.com"
+                | "amazon-adsystem.com"
+                | "ads.yahoo.com"
+                | "ads.twitter.com"
+                | "ads.linkedin.com"
+                | "ads.reddit.com"
+                | "ads.tiktok.com"
+                | "ads.microsoft.com"
+                | "ads.msn.com"
+                | "adnxs.com"
+                | "criteo.com"
+                | "criteo.net"
+                | "pubmatic.com"
+                | "rubiconproject.com"
+                | "openx.net"
+                | "adsrvr.org"
+                | "adform.net"
+                | "advertising.com"
+                | "casalemedia.com"
+                | "smartadserver.com"
+                | "taboola.com"
+                | "outbrain.com"
+                | "teads.tv"
+                | "moatads.com"
+                | "bidswitch.net"
+                | "yieldmo.com"
+                | "adroll.com"
+                | "indexww.com"
+                | "media.net"
+                | "serving-sys.com"
+                | "contextweb.com"
+                | "sharethrough.com"
+                | "33across.com"
+                | "lijit.com"
+                | "adtech.de"
+                | "adtechus.com"
+                | "adscale.de"
+                | "adition.com"
+                | "adserver.com"
+                | "adfox.ru"
+                | "adzerk.net"
+                | "doubleverify.com"
+                | "smaato.net"
+                | "adcolony.com"
+                | "exelator.com"
+                | "zemanta.com"
+                | "revcontent.com"
+                | "mgid.com"
+                | "adsafeprotected.com"
+                | "quantserve.com"
+                | "ad.gt"
+                | "ad-delivery.net"
+                | "buysellads.com"
+                | "bannerflow.com"
+                | "ads.example.invalid"
+        ) {
+            return true;
+        }
+        let Some((_, suffix)) = name.split_once('.') else {
+            return false;
+        };
+        name = suffix
+    }
+}
+#[test]
+fn ad_domains() {
+    for u in [
+        "https://Doubleclick.NET/ad",
+        "http://x.y.googlesyndication.com./x",
+        "https://ads.yahoo.com:8443/",
+    ] {
+        assert!(advertising(u))
+    }
+    for u in [
+        "https://notdoubleclick.net",
+        "https://doubleclick.net.example.org",
+        "https://example.org/?ads=doubleclick.net",
+        "https://doubleclick.net@example.org",
+        "https://vijaifoundationswiss.com/en/",
+        "https://translate.googleapis.com",
+        "data:text/plain,ads.yahoo.com",
+        "bad",
+    ] {
+        assert!(!advertising(u))
+    }
+}

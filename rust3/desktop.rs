@@ -44,7 +44,10 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: usize, l: isize) -> isize {
         _ => DefWindowProcW(h, m, w, l),
     }
 }
+#[path = "blocker.rs"]
+mod blocker;
 struct Tab {
+    ads: Option<std::rc::Rc<blocker::Blocker>>,
     view: WebView,
     private: bool,
     last: String,
@@ -95,6 +98,17 @@ impl App {
         let l = &languages()[self.lang];
 
         let t = &mut self.tabs[self.i];
+        let enabled = t.ads.as_ref().map(|b| b.enabled.get());
+        let blocked = t.ads.as_ref().map_or(0, |b| b.count.get());
+        if !force
+            && t.ads
+                .as_ref()
+                .is_some_and(|b| b.shown.replace(blocked) != blocked)
+        {
+            let _ = self.ui.evaluate_script(&format!(
+                "document.getElementById('blocked').textContent='{blocked}'"
+            ));
+        }
         let s = t.view.url().unwrap_or_default();
         let u = if allowed(&s) { s } else { String::new() };
         if force || t.last != u {
@@ -119,7 +133,7 @@ impl App {
                     )
                 })
                 .collect();
-            let state = serde_json::json!({"tabs":names,"index":self.i,"url":u,"lang":self.lang,"labels":l,"languages":languages().iter().map(|r|r[1]).collect::<Vec<_>>(),"marks":self.marks,"history":if private{&[][..]}else{&self.history[..]}});
+            let state = serde_json::json!({"enabled":enabled,"blocked":blocked,"tabs":names,"index":self.i,"url":u,"lang":self.lang,"labels":l,"languages":languages().iter().map(|r|r[1]).collect::<Vec<_>>(),"marks":self.marks,"history":if private{&[][..]}else{&self.history[..]}});
             let _ = self
                 .ui
                 .evaluate_script(&format!("window.render?.({state})"));
@@ -189,10 +203,12 @@ impl App {
                         COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_STRICT,
                     );
                 }
+                let ads = blocker::install(&view).ok();
                 if home && !private && !std::env::args().any(|s| s == "--smoke-test") {
                     let _ = view.load_url("https://vijaifoundationswiss.com/en/");
                 }
                 self.tabs.push(Tab {
+                    ads,
                     view,
                     private,
                     last: String::new(),
@@ -309,6 +325,15 @@ impl App {
             "forward" => {
                 let _ = web.GoForward();
             }
+            "adblock" => {
+                if let Some(b) = &t.ads {
+                    b.enabled.set(!b.enabled.get());
+                    if !t.last.is_empty() {
+                        let _ = web.Reload();
+                    }
+                    self.refresh(true);
+                }
+            }
             "reload" => {
                 let _ = web.Reload();
             }
@@ -413,6 +438,7 @@ pub unsafe fn run() {
         std::process::exit(1)
     }
     let smoke = std::env::args().any(|s| s == "--smoke-test");
+    let mut probing = false;
     let mut acknowledged = false;
     let started = std::time::Instant::now();
     SetTimer(h, 1, 50, None);
@@ -426,11 +452,24 @@ pub unsafe fn run() {
             if smoke && started.elapsed().as_secs() > 30 {
                 std::process::exit(if acknowledged { 3 } else { 2 })
             }
+            if probing {
+                let _ = a.results.send("check-probe".into());
+            }
             while let Ok(msg) = rx.try_recv() {
                 if msg == "ready" {
                     acknowledged = true;
                 }
-                if smoke && msg == "painted" {
+                if smoke && msg == "painted" && !probing {
+                    probing = true;
+                    assert!(a.tabs[0].ads.is_some());
+                    a.tabs[0]
+                        .view
+                        .load_html("<img src='https://ads.example.invalid/probe'>")
+                        .unwrap();
+                }
+                if smoke && probing && a.tabs[0].ads.as_ref().unwrap().count.get() > 0 {
+                    a.command("adblock");
+                    assert!(!a.tabs[0].ads.as_ref().unwrap().enabled.get());
                     a.add(true);
                     assert_eq!(a.tabs.len(), 2);
                     a.command("close");

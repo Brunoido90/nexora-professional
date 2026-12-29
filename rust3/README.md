@@ -1,4 +1,4 @@
-# Nexora Rust 3 · Alpha 6
+# Nexora Rust 3 · Alpha 7
 
 Windows 10/11 x64 mit aktueller Microsoft Edge WebView2 Runtime. Rust steuert die Fenster und Tabs. Die lokale Oberfläche nutzt HTML, CSS und JavaScript. Wry bindet die externe Chromium-Engine WebView2 ein. Servo ist nicht integriert. Kein Electron.
 
@@ -6,7 +6,7 @@ Nach der Installation „Nexora Rust 3“ starten. Normale Tabs laden https://vi
 
 Die Sprachschaltfläche wechselt zwischen 17 Sprachen. Das Setup bietet die Sprachauswahl vor der Installation an. Übersetzungen sind Entwürfe. Windows-Dialoge und Setup haben eigene Sprachen.
 
-Die App fordert strengen Tracking-Schutz bei unterstützten WebView2-Versionen an und bereinigt manuell eingegebene Links. Kein vollständiger Werbeblocker. Pop-ups und neue Fenster werden blockiert. Manche Websites funktionieren dadurch nur teilweise. Die Alpha hat noch keine Sitzungswiederherstellung, Tab-Gruppen, Lesezeichenimporte, Erweiterungsverwaltung oder automatischen Updates. Nicht für sensible Konten vorgesehen. Die EXE ist unsigniert.
+Die App fordert strengen Tracking-Schutz bei unterstützten WebView2-Versionen an und bereinigt manuell eingegebene Links. AdBlock filtert Anfragen an eine fest eingebaute Liste von Werbedomains lokal. Jeder Tab startet mit aktivem Filter. Der Zähler zeigt blockierte Anfragen seit dem Öffnen des Tabs. Ein Klick auf AdBlock schaltet den Filter im aktuellen Tab um und lädt die Webseite neu. OFF bedeutet deaktiviert, ! bedeutet nicht verfügbar. Werbung von derselben Domain wie der Inhalt, eingebettete Videowerbung und unbekannte Anbieter können sichtbar bleiben. Pop-ups und neue Fenster werden blockiert. Manche Websites funktionieren dadurch nur teilweise. Die Alpha hat noch keine Sitzungswiederherstellung, Tab-Gruppen, Lesezeichenimporte, Erweiterungsverwaltung oder automatischen Updates. Nicht für sensible Konten vorgesehen. Die EXE ist unsigniert.
 
 ## Build
 
