@@ -4,6 +4,10 @@
 
 **[Nexora 3 als EXE herunterladen](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.6/Nexora-Setup.exe)** · 64 Bit · Testversion (Alpha 6)
 
+![Nexora 3 mit deutschem Suchtab, Leselupe und Vorlesefunktion](Nexora.png)
+
+*Simulation der Oberfläche von Nexora 3 Alpha 6 mit geöffnetem Suchtab.*
+
 1. Klicke oben auf **Nexora 3 als EXE herunterladen**.
 2. Öffne im Ordner **Downloads** die Datei **Nexora-Setup.exe**. Wähle deine Sprache und klicke auf **Installieren**.
 3. Öffne **Nexora Rust 3** über das Symbol auf dem Desktop oder im Startmenü. Normale Tabs öffnen https://vijaifoundationswiss.com/en/. Beim Schließen des letzten Tabs bleibt Nexora mit einem leeren Suchtab geöffnet. Beim Vorlesen kannst du den Text von Google in die Nexora-Sprache übersetzen lassen. Dafür werden Textabschnitte online übertragen. Die runde Lupe folgt der Maus. Mit dem Mausrad oder den Tasten − und + von 2× bis 8× zoomen. Esc schließt die Lupe.
