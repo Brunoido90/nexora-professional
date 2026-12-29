@@ -1,8 +1,10 @@
 # Nexora für Windows
 
-[![Nexora für Windows herunterladen](https://img.shields.io/badge/Windows_10_%2F_11-Setup_herunterladen_↓-087f63?style=for-the-badge)](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.6/Nexora-Setup.exe)
+[![Nexora für Windows herunterladen](https://img.shields.io/badge/Windows_10_%2F_11-Setup_herunterladen_↓-087f63?style=for-the-badge)](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.7/Nexora-Setup.exe)
 
-**[Nexora 3 als EXE herunterladen](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.6/Nexora-Setup.exe)** · 64 Bit · Testversion (Alpha 6)
+**[Nexora 3 als EXE herunterladen](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.7/Nexora-Setup.exe)** · 64 Bit · Testversion (Alpha 7)
+
+**AdBlock** ist in jedem neuen Tab aktiv. Die Zahl am Schild zeigt blockierte Anfragen. Falls eine Seite nicht funktioniert, klicke auf AdBlock. Nexora lädt die Seite in diesem Tab mit ausgeschaltetem Filter neu. Ein weiterer Klick aktiviert ihn wieder.
 
 ![Nexora 3 mit deutschem Suchtab, Leselupe und Vorlesefunktion](Nexora.png)
 
@@ -14,7 +16,7 @@
 
 Du brauchst weder ein GitHub-Konto noch Programmierkenntnisse. Nexora 3 verwendet die [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Das Setup ist noch nicht digital signiert. Windows kann eine Warnung anzeigen. Installiere nur Dateien aus einer vertrauenswürdigen Quelle. Diese frühe Version ist zum Ausprobieren gedacht.
 
-[Mehr zur Rust-Version und den 17 Sprachen](rust3/) · [Versionshinweise](https://github.com/Brunoido90/nexora-professional/releases/tag/v3.0.0-alpha.6)
+[Mehr zur Rust-Version und den 17 Sprachen](rust3/) · [Versionshinweise](https://github.com/Brunoido90/nexora-professional/releases/tag/v3.0.0-alpha.7)
 
 ---
 
