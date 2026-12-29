@@ -1,16 +1,16 @@
 # Nexora für Windows
 
-[![Nexora für Windows herunterladen](https://img.shields.io/badge/Windows_10_%2F_11-Setup_herunterladen_↓-087f63?style=for-the-badge)](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.5/Nexora-Setup.exe)
+[![Nexora für Windows herunterladen](https://img.shields.io/badge/Windows_10_%2F_11-Setup_herunterladen_↓-087f63?style=for-the-badge)](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.6/Nexora-Setup.exe)
 
-**[Nexora 3 als EXE herunterladen](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.5/Nexora-Setup.exe)** · 64 Bit · Testversion (Alpha 5)
+**[Nexora 3 als EXE herunterladen](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.6/Nexora-Setup.exe)** · 64 Bit · Testversion (Alpha 6)
 
 1. Klicke oben auf **Nexora 3 als EXE herunterladen**.
 2. Öffne im Ordner **Downloads** die Datei **Nexora-Setup.exe**. Wähle deine Sprache und klicke auf **Installieren**.
-3. Öffne **Nexora Rust 3** über das Symbol auf dem Desktop oder im Startmenü. Normale Tabs öffnen https://vijaifoundationswiss.com/en/. Beim Schließen des letzten Tabs bleibt Nexora mit einem leeren Suchtab geöffnet. Die runde Lupe folgt der Maus. Mit dem Mausrad oder den Tasten − und + von 2× bis 8× zoomen. Esc schließt die Lupe.
+3. Öffne **Nexora Rust 3** über das Symbol auf dem Desktop oder im Startmenü. Normale Tabs öffnen https://vijaifoundationswiss.com/en/. Beim Schließen des letzten Tabs bleibt Nexora mit einem leeren Suchtab geöffnet. Beim Vorlesen kannst du den Text von Google in die Nexora-Sprache übersetzen lassen. Dafür werden Textabschnitte online übertragen. Die runde Lupe folgt der Maus. Mit dem Mausrad oder den Tasten − und + von 2× bis 8× zoomen. Esc schließt die Lupe.
 
 Du brauchst weder ein GitHub-Konto noch Programmierkenntnisse. Nexora 3 verwendet die [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Das Setup ist noch nicht digital signiert. Windows kann eine Warnung anzeigen. Installiere nur Dateien aus einer vertrauenswürdigen Quelle. Diese frühe Version ist zum Ausprobieren gedacht.
 
-[Mehr zur Rust-Version und den 17 Sprachen](rust3/) · [Versionshinweise](https://github.com/Brunoido90/nexora-professional/releases/tag/v3.0.0-alpha.5)
+[Mehr zur Rust-Version und den 17 Sprachen](rust3/) · [Versionshinweise](https://github.com/Brunoido90/nexora-professional/releases/tag/v3.0.0-alpha.6)
 
 ---
 
