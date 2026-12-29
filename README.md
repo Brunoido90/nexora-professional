@@ -1,4 +1,23 @@
-# Nexora Professional 2.0
+# Nexora für Windows
+
+[![Nexora für Windows herunterladen](https://img.shields.io/badge/Windows_10_%2F_11-Setup_herunterladen_↓-087f63?style=for-the-badge)](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.1/Nexora-Rust-3-Alpha1-Setup-x64.exe)
+
+**[Nexora 3 als EXE herunterladen](https://github.com/Brunoido90/nexora-professional/releases/download/v3.0.0-alpha.1/Nexora-Rust-3-Alpha1-Setup-x64.exe)** · 64 Bit · 1,37 MB · Testversion (Alpha 1)
+
+1. Klicke oben auf **Nexora 3 als EXE herunterladen**.
+2. Öffne im Ordner **Downloads** die Datei **Nexora-Rust-3-Alpha1-Setup-x64.exe**. Die Installation startet automatisch.
+3. Öffne **Nexora Rust 3** über das Symbol auf dem Desktop oder im Startmenü. Gib oben eine Internetadresse ein und drücke **Enter**.
+
+Du brauchst weder ein GitHub-Konto noch Programmierkenntnisse. Nexora 3 verwendet die [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Das Setup ist noch nicht digital signiert. Windows kann eine Warnung anzeigen. Installiere nur Dateien aus einer vertrauenswürdigen Quelle. Diese frühe Version ist zum Ausprobieren gedacht.
+
+[Mehr zur Rust-Version und den 17 Sprachen](rust3/) · [Versionshinweise](https://github.com/Brunoido90/nexora-professional/releases/tag/v3.0.0-alpha.1)
+
+---
+
+## Frühere Version · Nexora Professional 2.0
+
+Die folgenden Anleitungen gelten nur für die ältere Version 2.0.
+
 Eigenständige Neuentwicklung eines Desktop-Webbrowsers für Windows 10/11 x64. Die mitgelieferte frühere Version 1.34.0 wurde lediglich statisch auf Funktionshinweise untersucht; kein Originalcode, keine Grafiken und keine Oberflächenelemente wurden übernommen. Das neue Profil liegt getrennt vom ursprünglichen Programm.
 
 ## Starten
