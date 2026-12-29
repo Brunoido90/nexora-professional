@@ -49,7 +49,10 @@ struct Tab {
     private: bool,
     last: String,
 }
+#[path = "lens.rs"]
+mod lens;
 struct App {
+    lens: Option<lens::Lens>,
     results: std::sync::mpsc::Sender<String>,
     host: Host,
     ui: WebView,
@@ -195,6 +198,21 @@ impl App {
         let t = &self.tabs[self.i];
         let web = t.view.webview();
         match cmd {
+            "lens" => {
+                self.lens = None;
+                if (2..=5).contains(&n) {
+                    self.lens = lens::Lens::new(self.host.0, self.scale, n as i32);
+                }
+                let state = if self.lens.is_some() {
+                    n as i32
+                } else if n == 0 {
+                    0
+                } else {
+                    -1
+                };
+                let _ = self.ui.evaluate_script(&format!("lensState({state})"));
+                SetTimer(self.host.0, 1, if state > 0 { 20 } else { 50 }, None);
+            }
             "ready" => self.refresh(true),
             "read" if n < usize::MAX => {
                 let tx = self.results.clone();
@@ -343,6 +361,7 @@ pub unsafe fn run() {
         .expect("Microsoft Edge WebView2");
     let mut a = App {
         results,
+        lens: None,
         host,
         ui,
         panel: false,
@@ -390,6 +409,9 @@ pub unsafe fn run() {
                 }
             }
             if !a.tabs.is_empty() {
+                if a.lens.as_ref().is_some_and(|l| !l.tick(h, a.scale)) {
+                    a.command("lens:0");
+                }
                 a.refresh(false);
             }
             continue;
