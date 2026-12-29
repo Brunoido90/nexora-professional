@@ -1,12 +1,12 @@
-# Nexora Rust 3 · Alpha 2
+# Nexora Rust 3 · Alpha 3
 
 Windows 10/11 x64 mit aktueller Microsoft Edge WebView2 Runtime. Rust steuert die Fenster und Tabs. Die lokale Oberfläche nutzt HTML, CSS und JavaScript. Wry bindet die externe Chromium-Engine WebView2 ein. Servo ist nicht integriert. Kein Electron.
 
-Nach der Installation „Nexora Rust 3“ starten. Die Startseite enthält eine Suche und vier Direktlinks. Adresse oder Suche eintippen und Enter drücken. Suchanfragen gehen an DuckDuckGo. Links oben zwischen Tabs wechseln. Der Stern speichert im normalen Tab eine Adresse. Verlauf und Downloads haben eigene Schaltflächen. Der Verlauf in diesem Menü gilt für die aktuelle Sitzung. WebView2 speichert normale Profildaten separat. Private Tabs verwenden InPrivate und können untereinander Daten teilen. Downloads bleiben auf der Festplatte.
+Nach der Installation „Nexora Rust 3“ starten. Normale Tabs laden https://vijaifoundationswiss.com/en/. Private Tabs öffnen die lokale Suche. Leselupe und Vorlesen verwenden die Textauswahl oder den Seiteninhalt. A− und A+ ändern die Schriftgröße. Vorlesen benötigt eine lokale Stimme in der gewählten Sprache und übersetzt nicht. ⓘ zeigt Systeminfo. Adresse oder Suche eintippen und Enter drücken. Suchanfragen gehen an DuckDuckGo. Links oben zwischen Tabs wechseln. Der Stern speichert im normalen Tab eine Adresse. Verlauf und Downloads haben eigene Schaltflächen. Der Verlauf in diesem Menü gilt für die aktuelle Sitzung. WebView2 speichert normale Profildaten separat. Private Tabs verwenden InPrivate und können untereinander Daten teilen. Downloads bleiben auf der Festplatte.
 
 Die Sprachschaltfläche wechselt zwischen 17 Sprachen. Das Setup bietet die Sprachauswahl vor der Installation an. Übersetzungen sind Entwürfe. Windows-Dialoge und Setup haben eigene Sprachen.
 
-Die App fordert strengen Tracking-Schutz bei unterstützten WebView2-Versionen an und bereinigt manuell eingegebene Links. Kein vollständiger Werbeblocker. Pop-ups und neue Fenster werden blockiert. Manche Websites funktionieren dadurch nur teilweise. Die Alpha hat noch keine Sitzungswiederherstellung, Tab-Gruppen, Lesezeichenimporte, Erweiterungsverwaltung, eigene Leseansicht oder automatischen Updates. Nicht für sensible Konten vorgesehen. Die EXE ist unsigniert.
+Die App fordert strengen Tracking-Schutz bei unterstützten WebView2-Versionen an und bereinigt manuell eingegebene Links. Kein vollständiger Werbeblocker. Pop-ups und neue Fenster werden blockiert. Manche Websites funktionieren dadurch nur teilweise. Die Alpha hat noch keine Sitzungswiederherstellung, Tab-Gruppen, Lesezeichenimporte, Erweiterungsverwaltung oder automatischen Updates. Nicht für sensible Konten vorgesehen. Die EXE ist unsigniert.
 
 ## Build
 

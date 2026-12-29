@@ -50,6 +50,7 @@ struct Tab {
     last: String,
 }
 struct App {
+    results: std::sync::mpsc::Sender<String>,
     host: Host,
     ui: WebView,
     panel: bool,
@@ -165,6 +166,9 @@ impl App {
                         COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_STRICT,
                     );
                 }
+                if !private && !std::env::args().any(|s| s == "--smoke-test") {
+                    let _ = view.load_url("https://vijaifoundationswiss.com/en/");
+                }
                 self.tabs.push(Tab {
                     view,
                     private,
@@ -192,6 +196,26 @@ impl App {
         let web = t.view.webview();
         match cmd {
             "ready" => self.refresh(true),
+            "read" if n < usize::MAX => {
+                let tx = self.results.clone();
+                let result=t.view.evaluate_script_with_callback(r#"(()=>{const selected=String(window.getSelection()||'').trim();const root=document.querySelector('article,main,[role=main]');return (selected||root?.innerText?.trim()||document.body?.innerText||'').slice(0,100000)})()"#,move|json|{
+                let text=serde_json::from_str::<String>(&json).unwrap_or_default();
+                let _=tx.send(format!("text:{n}:{text}"));
+              });
+                if result.is_err() {
+                    let _ = self.results.send(format!("text:{n}:"));
+                }
+            }
+            "text" if self.panel => {
+                if let Some((id, text)) = arg.split_once(':') {
+                    if let Ok(i) = id.parse::<usize>() {
+                        let _ = self.ui.evaluate_script(&format!(
+                            "window.receiveText({i},{})",
+                            serde_json::json!(text)
+                        ));
+                    }
+                }
+            }
             "tab" if n < self.tabs.len() => self.select(n),
             "new" | "private" => self.add(cmd == "private"),
             "lang" if n < languages().len() => {
@@ -304,6 +328,7 @@ pub unsafe fn run() {
     let host = Host(h);
     let mut chrome = WebContext::new(Some(dir.join("Chrome")));
     let initial = std::cell::Cell::new(true);
+    let results = tx.clone();
     let ui = WebViewBuilder::new_with_web_context(&mut chrome)
         .with_html(include_str!("ui.html"))
         .with_navigation_handler(move |s| {
@@ -317,6 +342,7 @@ pub unsafe fn run() {
         .build_as_child(&host)
         .expect("Microsoft Edge WebView2");
     let mut a = App {
+        results,
         host,
         ui,
         panel: false,

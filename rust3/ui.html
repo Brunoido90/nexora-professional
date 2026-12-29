@@ -2,12 +2,13 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10182f;color:white;font:14px "Segoe UI",sans-serif;overflow:hidden}button,select,input{font:inherit;color:inherit;border:0;background:none}button,select{cursor:pointer;border-radius:10px;padding:9px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}button:hover,select:hover{background:#ffffff20}button:disabled{opacity:.35;cursor:default}svg{width:19px;height:19px;flex:none}header,nav,form,#tabs,.row{display:flex;align-items:center;gap:6px}header{height:44px;background:#11172a;padding:5px 14px 2px}nav{background:#222d46;height:52px;padding:6px 12px}#tabs{overflow:auto;scrollbar-width:none}#tabs button{max-width:210px;min-width:86px;flex:0 0 auto}#tabs span,.item span{overflow:hidden;text-overflow:ellipsis}#tabs .active{background:#334362}#tabs i{font:18px Arial;padding:0 5px;border-radius:5px}i:hover{background:#ffffff30}.logo{font-weight:650;letter-spacing:-.05em;font-size:19px;margin-right:15px;display:flex;align-items:center;gap:9px}.mark{display:inline-block;width:1em;height:1em;transform:skew(-10deg);background:linear-gradient(145deg,#76ffe7,#74afff 62%,#b69aff);clip-path:polygon(0 100%,0 0,25% 0,74% 60%,74% 0,100% 0,100% 100%,75% 100%,26% 40%,26% 100%)}
 select{margin-left:auto;max-width:145px}option{background:#222d46}form{flex:1;min-width:0;background:#111a30;border-radius:12px;padding-left:14px}input{flex:1;outline:0;min-width:0;height:36px}form:focus-within{box-shadow:0 0 0 2px #75e5d8}input::placeholder{color:#aebcd3}main{height:calc(100vh - 96px);position:relative;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 78% 80%,#ffae96,transparent 42%),linear-gradient(#10254b,#635c9e 46%,#ffa48d 82%)}main.private{background:linear-gradient(#160e32,#643792,#b68bac)}#art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}section{width:min(680px,88vw);text-align:center;margin-bottom:8vh}h1{font-size:clamp(38px,6vw,70px);display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:-.055em;margin:0 0 28px;font-weight:600;text-shadow:0 4px 30px #18204544}#search{background:#fffffff5;color:#172440;padding:8px 9px 8px 22px;border-radius:22px;box-shadow:0 16px 55px #11132d44;gap:14px}#search input{font-size:17px}#search input::placeholder{color:#64718b}#search button{background:#192c50;border-radius:15px;color:#fff;width:48px;height:46px}.row{justify-content:center;gap:16px;margin-top:26px;flex-wrap:wrap}.row button{flex-direction:column;font-weight:500;text-shadow:0 1px 5px #18203b}.row b{display:grid;place-items:center;background:#182649b8;border:1px solid #ffffff40;border-radius:17px;font-size:22px;width:52px;height:52px;box-shadow:0 6px 20px #17204424}.row button:hover b{transform:translateY(-3px)}aside{position:absolute;inset:96px 0 0;background:#111a2e;padding:30px max(6%,(100vw - 840px)/2);overflow:auto}.item{display:flex;border-bottom:1px solid #ffffff18;padding:6px}.item button:first-child{flex:1;min-width:0;justify-content:start}.push{margin-left:auto}.gold{color:#ffd583}#date{text-align:center;margin:0 0 12px;font-weight:500} [hidden]{display:none!important}@media(max-width:740px){.logo{font-size:0}.logo .mark{font-size:20px}nav{gap:0;padding:4px}nav button{padding:6px}#private{font-size:0}select{max-width:90px}}
+nav button span{font-size:14px}#lens,#listen{background:#364e6a;color:white}#info span{display:none}@media(max-width:1120px){nav button span{display:none}}#reader{position:absolute;inset:96px 0 0;overflow:auto;background:#fff9ec;color:#131d32}#tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:#172540;color:white;padding:12px 4%;font-size:18px}#tools button{background:#364e6a}#tools button:hover{background:#476999}#tools #play{background:#97efde;color:#102140}#pageText{font:30px/1.65 "Segoe UI",sans-serif;max-width:960px;margin:auto;padding:0 5% 80px;overflow-wrap:anywhere}#pageText p{scroll-margin:135px 0 30px}#pageText p:hover{background:#ffea9a}#message{font-size:15px}#list{line-height:2}
 </style>
 <header><div class="logo"><span class="mark"></span>Nexora</div><div id="tabs"></div><button id="new"></button><select id="lang" aria-label="Language"></select><button id="private"></button></header>
-<nav><button id="back"></button><button id="forward"></button><button id="reload"></button><form id="address"><input dir="ltr" autocomplete="off" spellcheck="false"><button type="button" id="star"></button></form><button id="marks"></button><button id="history"></button><button id="download"></button></nav>
+<nav><button id="back"></button><button id="forward"></button><button id="reload"></button><form id="address"><input dir="ltr" autocomplete="off" spellcheck="false"><button type="button" id="star"></button></form><button id="marks"></button><button id="history"></button><button id="download"></button><button id="lens"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M6 10H14M10 6V14"/></svg><span></span></button><button id="listen"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 9H7L12 4V20L7 15H3Z M16 8Q20 12 16 16 M19 4Q26 12 19 20"/></svg><span></span></button><button id="info">ⓘ<span></span></button></nav>
 <main><svg id="art" viewBox="0 0 1400 800" preserveAspectRatio="none"></svg><section><div id="date"></div><h1><span class="mark"></span><span id="brand">Nexora</span></h1><form id="search"><input autocomplete="off"><button></button></form><div class="row"></div></section></main>
 <aside hidden><div style="display:flex"><h2></h2><button id="dismiss" class="push">✕</button></div><div id="list"></div></aside>
-<script>
+<div id="reader" hidden><div id="tools"><button id="smaller">A−</button><span id="level">30 px</span><button id="larger">A+</button><button id="play"></button><select id="rate" style="margin:0" aria-label="Tempo"><option value=".7">0.7×</option><option selected value="1">1×</option><option value="1.3">1.3×</option></select><span id="message" role="status"></span><button id="leave" class="push">✕</button></div><div id="pageText"></div></div><script>
 const $=s=>document.querySelector(s),send=s=>(window.ipc||window.chrome.webview).postMessage(s)
 const paths={new:'M12 4V20M4 12H20',back:'M20 12H4M11 5L4 12L11 19',forward:'M4 12H20M13 5L20 12L13 19',reload:'M20 10A8 8 0 1 0 19 16M20 4V10H14',star:'M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z',marks:'M6 3H18V21L12 17L6 21Z',history:'M3 11A9 9 0 1 1 5 18M3 5V11H9M12 7V12L16 14',download:'M12 3V16M6 10L12 16L18 10M4 17V21H20V17',private:'M12 2L21 6V11Q20 19 12 22Q4 19 3 11V6ZM9 12L11 14L16 9',search:'M16 16L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
@@ -18,9 +19,9 @@ for(let [j,c] of ['#686299','#464878','#303760','#192848','#0f1932'].entries()){
 let d='M0 800';for(let x=0;x<=1400;x+=10)d+=' L'+x+' '+(544+62*j+Math.sin(x/120+j*2)*38+Math.cos(x/240+j)*38-Math.abs(700-x)*.14-rand()*12);art+='<path fill="'+c+'" d="'+d+' L1400 800Z"/>'}
 $('#art').innerHTML=art
 let state,panel=''
-function hide(){panel='';$('aside').hidden=true}
+function hide(){clearReader();panel='';$('aside').hidden=true}
 function openList(k){panel=k;send('panel:1');draw()}
-function draw(){if(!panel)return;let l=state.labels;$('aside').hidden=false;$('h2').textContent=l[panel==='marks'?5:6]+'  ·  '+state[panel].length;$('#list').replaceChildren();state[panel].forEach((url,i)=>{let row=document.createElement('div');row.className='item';let a=document.createElement('button'),span=document.createElement('span');span.textContent=url;a.append(span);a.onclick=()=>go(url);row.append(a);if(panel==='marks'){let b=document.createElement('button');b.textContent=l[10];b.onclick=()=>send('remove:'+i);row.append(b)}$('#list').append(row)})}
+function draw(){if(!panel||panel==="reader"||panel==="info")return;let l=state.labels;$('aside').hidden=false;$('h2').textContent=l[panel==='marks'?5:6]+'  ·  '+state[panel].length;$('#list').replaceChildren();state[panel].forEach((url,i)=>{let row=document.createElement('div');row.className='item';let a=document.createElement('button'),span=document.createElement('span');span.textContent=url;a.append(span);a.onclick=()=>go(url);row.append(a);if(panel==='marks'){let b=document.createElement('button');b.textContent=l[10];b.onclick=()=>send('remove:'+i);row.append(b)}$('#list').append(row)})}
 function go(s){if(!s.trim())return;hide();send('panel:0');send('go:'+s)}
 for(let k of Object.keys(paths).slice(0,-1)){let b=$('#'+k);b.innerHTML=icon(k);b.onclick=()=>{if(['marks','history'].includes(k))return openList(k);if(panel){hide();send('panel:0')}send(k)}}
 $('#dismiss').onclick=()=>{hide();send('panel:0')}
@@ -31,7 +32,7 @@ for(let [n,c,url] of [['Google','G','google.com'],['YouTube','▶','youtube.com'
 window.render=s=>{
 let l=s.labels,priv=s.tabs[s.index][1];document.documentElement.lang=l[0]
 if(!state||state.index!==s.index||state.url!==s.url){$('#address input').value=s.url;$('#search input').value=''}
-state=s;$('#tabs').replaceChildren()
+if(state&&state.lang!==s.lang&&panel){hide();send("panel:0")}state=s;localize();document.querySelector("main").hidden=!!s.url;$('#tabs').replaceChildren()
 s.tabs.forEach(([name,p],i)=>{let b=document.createElement('button');b.innerHTML=(p?icon('private'):'')+'<span></span>';b.querySelector('span').textContent=name;b.onclick=()=>{hide();send('tab:'+i)};if(i===s.index){b.className='active';let x=document.createElement('i');x.textContent='×';x.title=l[8];x.onclick=e=>{e.stopPropagation();hide();send('close')};b.append(x)}$('#tabs').append(b)})
 $('.active').scrollIntoView({block:'nearest',inline:'nearest'})
 if(!$('#lang').length)s.languages.forEach((v,i)=>$('#lang').add(new Option(v,i)))
@@ -40,5 +41,63 @@ for(let [k,i] of Object.entries({new:2,marks:5,history:6,download:7,star:5}))$('
 for(let e of document.querySelectorAll('input'))e.placeholder=l[9]
 $('#search button').title=l[4];$('#dismiss').title=l[8];$('#star').classList.toggle('gold',s.marks.includes(s.url));$('#star').disabled=priv||!s.url
 $('main').classList.toggle('private',priv);$('#brand').textContent=priv?l[3]:'Nexora';$('#date').textContent=new Date().toLocaleDateString(l[0],{weekday:'long',month:'long',day:'numeric'});draw();send('painted')}
+const words=[
+'Leselupe|Vorlesen|Systeminfo|Keine passende lokale Stimme installiert|Kein lesbarer Text|Stopp',
+'Magnifier|Read aloud|System info|No matching local voice installed|No readable text|Stop',
+'Loupe|Lire à voix haute|Informations système|Aucune voix locale compatible|Aucun texte lisible|Arrêter',
+'Lente|Leggi ad alta voce|Informazioni di sistema|Nessuna voce locale compatibile|Nessun testo leggibile|Ferma',
+'Lupa|Ler em voz alta|Sistema|Sem voz local compatível|Sem texto legível|Parar',
+'Lupa|Leer en voz alta|Sistema|Sin voz local compatible|Sin texto legible|Detener',
+'Lupa|Leger dad aut|Infurmaziuns dal sistem|Nagina vusch locala adattada|Nagin text legibel|Stop',
+'आवर्धक|पढ़कर सुनाएँ|सिस्टम जानकारी|इस भाषा की स्थानीय आवाज़ उपलब्ध नहीं है|पाठ नहीं मिला|रोकें',
+'பூதக்கண்ணாடி|வாசிக்கவும்|கணினித் தகவல்|உள்ளூர் குரல் இல்லை|உரை இல்லை|நிறுத்து',
+'විශාලනය|කියවන්න|පද්ධති තොරතුරු|දේශීය හඬක් නැත|පෙළ නැත|නවත්වන්න',
+'বিবর্ধক|পড়ে শোনান|সিস্টেম তথ্য|স্থানীয় কণ্ঠ নেই|লেখা নেই|থামান',
+'భూతద్దం|చదివి వినిపించు|సిస్టమ్ సమాచారం|స్థానిక స్వరం లేదు|పాఠ్యం లేదు|ఆపు',
+'ഭൂതക്കണ്ണാടി|വായിക്കുക|സിസ്റ്റം വിവരങ്ങൾ|പ്രാദേശിക ശബ്ദമില്ല|വാചകമില്ല|നിർത്തുക',
+'ಭೂತಗನ್ನಡಿ|ಓದಿ|ಸಿಸ್ಟಂ ಮಾಹಿತಿ|ಸ್ಥಳೀಯ ಧ್ವನಿ ಇಲ್ಲ|ಪಠ್ಯವಿಲ್ಲ|ನಿಲ್ಲಿಸಿ',
+'भिंग|वाचून दाखवा|सिस्टम माहिती|स्थानिक आवाज नाही|मजकूर नाही|थांबवा',
+'બૃહદદર્શક કાચ|વાંચી સંભળાવો|સિસ્ટમ માહિતી|સ્થાનિક અવાજ નથી|લખાણ નથી|રોકો',
+'ਵੱਡਦਰਸ਼ੀ|ਪੜ੍ਹ ਕੇ ਸੁਣਾਓ|ਸਿਸਟਮ ਜਾਣਕਾਰੀ|ਸਥਾਨਕ ਆਵਾਜ਼ ਨਹੀਂ|ਲਿਖਤ ਨਹੀਂ|ਰੋਕੋ'].map(s=>s.split('|'))
+let sequence=0,run=0,playing=false,size=30,current,ss=window.speechSynthesis
+const terms=()=>words[state.lang]
+function stopReading(){run++;ss?.cancel();playing=false;current=null;$('#play').textContent='▶ '+terms()[1];$('#message').textContent=''}
+function clearReader(){sequence++;stopReading();$('#reader').hidden=true;$('#pageText').replaceChildren()}
+function reader(auto){
+ hide();panel='reader';send('panel:1');$('#reader').hidden=false;$('#pageText').textContent='';$('#play').disabled=true;$('#message').textContent='…';$('#reader').scrollTop=0
+ const id=++sequence
+ window.receiveText=(n,text)=>{if(n!==sequence||panel!=='reader')return
+ $('#message').textContent=text.trim()?'':terms()[4];$('#play').disabled=!text.trim()
+ for(let part of text.split(/\n+/).filter(x=>x.trim()).slice(0,3000)){let p=document.createElement('p');p.textContent=part;$('#pageText').append(p)}
+ if(auto&&text.trim())speak()}
+ send('read:'+id)
+}
+function speak(){
+ if(playing)return stopReading()
+ const token=++run,code=state.labels[0];playing=true;$('#play').textContent='■ '+terms()[5]
+ function fail(){if(run!==token)return;stopReading();$('#message').textContent=terms()[3]+' · '+state.labels[1]}
+ function start(retry){
+ if(token!==run)return
+ const voice=ss?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===code)
+ if(!voice){if(retry)return setTimeout(()=>start(false),900);return fail()}
+ $('#message').textContent=voice.name
+ let parts=Array.from($('#pageText').children).flatMap(p=>Array.from(p.textContent.matchAll(/[\s\S]{1,180}(?:\s+|$)|[\s\S]{1,180}/gu),m=>[p,m[0]]))
+ let i=0
+ function next(){if(token!==run)return;if(i===parts.length)return stopReading()
+ let [p,text]=parts[i++];p.scrollIntoView({block:'nearest'});current=new SpeechSynthesisUtterance(text);current.voice=voice;current.lang=voice.lang;current.rate=Number($('#rate').value);current.onend=next;current.onerror=fail;ss.speak(current)}
+ next()}
+ start(true)
+}
+$('#play').onclick=speak
+$('#lens').onclick=()=>reader(false);$('#listen').onclick=()=>reader(true)
+$('#info').onclick=()=>{hide();panel='info';send('panel:1');$('aside').hidden=false;$('h2').textContent=terms()[2];$('#list').textContent=['Nexora 3.0 · Alpha 3','Windows x64 · WebView2 '+(navigator.userAgent.match(/Edg\/[\d.]+/)?.[0]||''),screen.width+' × '+screen.height,state.labels[1],...((ss?.getVoices()||[]).filter(v=>v.localService&&v.lang.split(/[-_]/)[0]===state.labels[0]).map(v=>v.name))].join('   ·   ')}
+$('#leave').onclick=()=>$('#dismiss').click()
+document.addEventListener('keydown',e=>{if(panel&&e.key==='Escape')$('#dismiss').click()})
+for(let d of [-1,1])$(d<0?'#smaller':'#larger').onclick=()=>{size=Math.max(20,Math.min(76,size+4*d));$('#pageText').style.fontSize=size+'px';$('#level').textContent=size+' px'}
+function localize(){
+ for(let [i,id] of ['lens','listen','info'].entries()){let b=$('#'+id);b.title=terms()[i];b.setAttribute('aria-label',b.title);b.querySelector('span').textContent=b.title}
+ $('#leave').title=state.labels[8];$('#play').textContent='▶ '+terms()[1]
+}
+
 send('ready')
 </script>
